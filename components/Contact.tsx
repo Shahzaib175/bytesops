@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { siteConfig } from "@/config/site";
+import { services } from "@/data/services";
 import { MessageSquare, Mail, Send, CheckCircle2, AlertCircle } from "lucide-react";
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -25,9 +27,12 @@ export function Contact() {
         setStatus("success");
         form.reset();
       } else {
+        const data = await res.json().catch(() => null);
+        setErrorMessage(data?.error || "");
         setStatus("error");
       }
     } catch {
+      setErrorMessage("");
       setStatus("error");
     }
   };
@@ -39,12 +44,12 @@ export function Contact() {
           
           {/* Info Side */}
           <div className="lg:col-span-5">
-            <h2 className="text-xs font-semibold text-blue-600 uppercase tracking-wider">
+            <span className="block text-xs font-semibold text-blue-600 uppercase tracking-wider">
               Get in Touch
-            </h2>
-            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
               Book a free engineering consultation.
-            </h3>
+            </h2>
             <p className="mt-4 text-slate-600 leading-relaxed text-sm">
               Discuss your cloud architecture, deployment pipelines, or security requirements with an experienced cloud architect. No sales fluff—just technical feedback on your workload.
             </p>
@@ -161,6 +166,32 @@ export function Contact() {
                 </div>
 
                 <div>
+                  <label htmlFor="service" className="block text-xs font-semibold text-slate-700 mb-1">
+                    What are you interested in?
+                  </label>
+                  <select
+                    id="service"
+                    name="service"
+                    defaultValue=""
+                    className="w-full px-3 py-2 border border-gray-300 rounded text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent"
+                  >
+                    <option value="">Not sure yet</option>
+                    <option value="AWS Cost & Risk Review">AWS Cost &amp; Risk Review (free first call)</option>
+                    {services.map((svc) => (
+                      <option key={svc.slug} value={svc.title}>
+                        {svc.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Honeypot: hidden from people, filled in by bots */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="nickname">Leave this field empty</label>
+                  <input type="text" id="nickname" name="nickname" tabIndex={-1} autoComplete="off" />
+                </div>
+
+                <div>
                   <label htmlFor="details" className="block text-xs font-semibold text-slate-700 mb-1">
                     What do you need help with? *
                   </label>
@@ -177,7 +208,17 @@ export function Contact() {
                 {status === "error" && (
                   <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded">
                     <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>Failed to submit. Please try again or reach us on WhatsApp.</span>
+                    <span>
+                      {errorMessage || "Failed to submit. Please try again or reach us on WhatsApp."}{" "}
+                      <a
+                        href={siteConfig.whatsapp}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline font-semibold"
+                      >
+                        Chat on WhatsApp
+                      </a>
+                    </span>
                   </div>
                 )}
 

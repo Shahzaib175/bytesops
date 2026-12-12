@@ -10,7 +10,7 @@ export function EngineeringApproach() {
   ];
 
   return (
-    <section className="py-16 bg-white border-b border-gray-200">
+    <section id="process" className="py-16 bg-white border-b border-gray-200 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10">
           <h2 className="text-xs font-semibold text-blue-600 uppercase tracking-wider">

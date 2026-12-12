@@ -3,12 +3,15 @@ import Link from "next/link";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { faqs } from "@/data/faqs";
+import { engagements } from "@/data/engagements";
+import { company } from "@/data/company";
+import { siteConfig } from "@/config/site";
+import { JsonLd } from "@/components/JsonLd";
 import { EngineeringApproach } from "@/components/EngineeringApproach";
 import { Contact } from "@/components/Contact";
 import {
   ArrowRight,
   Check,
-  ExternalLink,
   ShieldCheck,
   Cpu,
   Terminal,
@@ -16,6 +19,7 @@ import {
   Layers,
   Cloud,
   Lock,
+  Award,
 } from "lucide-react";
 
 export default function Home() {
@@ -30,9 +34,20 @@ export default function Home() {
     { name: "Grafana", category: "Monitoring", icon: Layers },
   ];
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-white">
-      {/* HERO SECTION: Multi-Cloud Grid Background */}
+      <JsonLd data={faqJsonLd} />
+      {/* HERO SECTION */}
       <section className="relative border-b border-slate-800/80 py-24 lg:py-32 overflow-hidden bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,168,232,0.18),rgba(255,255,255,0))]">
         {/* Network Infrastructure Grid */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:3.5rem_3.5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-30 pointer-events-none" />
@@ -44,19 +59,18 @@ export default function Home() {
             <div className="lg:col-span-8">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6 backdrop-blur-md">
                 <Cloud className="w-4 h-4 text-cyan-400" />
-                <span>Multi-Cloud • DevOps • DevSecOps</span>
+                <span>AWS • DevOps • DevSecOps</span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-                Reliable cloud infrastructure.{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
-                  Faster delivery.
+                  Cut your AWS bill.
                 </span>{" "}
-                Stronger security.
+                Ship faster. Sleep through deployments.
               </h1>
 
               <p className="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed font-normal">
-                ByteOps helps startups and enterprise engineering teams design, automate, and secure their multi-cloud workloads — from AWS foundations and CI/CD automation to DevSecOps gates and Kubernetes orchestration.
+                ByteOps is an AWS-certified DevOps and DevSecOps consultancy that builds automated, secure cloud infrastructure for startups and growing engineering teams. Fixed-scope projects, a free first consultation and a 15-day satisfaction commitment.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -64,12 +78,12 @@ export default function Home() {
                   href="#contact"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-lg shadow-lg shadow-cyan-500/25 transition-all hover:-translate-y-0.5"
                 >
-                  <span>Book a Free Consultation</span>
+                  <span>Get a Free AWS Cost &amp; Risk Review</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
 
                 <a
-                  href="https://wa.me/923261057877?text=Hi%20ByteOps%2C%20I%27d%20like%20to%20discuss%20a%20cloud%20or%20DevOps%20project."
+                  href={siteConfig.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-base font-medium text-slate-200 bg-slate-900/80 border border-slate-700 hover:bg-slate-800 rounded-lg transition-colors backdrop-blur-md"
@@ -85,7 +99,9 @@ export default function Home() {
                   Engineering-First Operations
                 </span>
                 <span>•</span>
-                <span>Lahore, Pakistan — Working Worldwide</span>
+                <span>Remote-first from Lahore</span>
+                <span>•</span>
+                <span>Overlap with UK, Gulf &amp; US hours</span>
               </div>
             </div>
 
@@ -106,7 +122,7 @@ export default function Home() {
                   <h3 className="text-sm font-bold text-white tracking-wide">AWS Certified Solutions Architect</h3>
                   <p className="text-xs text-cyan-400 font-mono mt-1">Associate Verified Certification</p>
                   <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">
-                    Proven expertise in designing distributed, high-availability multi-cloud architecture.
+                    Credentialed expertise in designing secure, highly available AWS architecture.
                   </p>
                 </div>
               </div>
@@ -121,7 +137,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4 border-b border-slate-800/80 pb-6">
             <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-cyan-400 font-bold">Multi-Cloud Toolchain</span>
+              <span className="text-xs font-mono uppercase tracking-widest text-cyan-400 font-bold">Our Toolchain</span>
               <h2 className="text-2xl font-bold text-white mt-1">Core Platforms & Technologies We Architect With</h2>
             </div>
             <p className="text-xs text-slate-400 max-w-md">
@@ -153,15 +169,13 @@ export default function Home() {
       <section id="services" className="py-24 bg-slate-900/60 border-b border-slate-800 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">
-              Capabilities
-            </h2>
-            <p className="text-3xl font-extrabold text-white mt-2">
+            <span className="block text-xs font-bold text-cyan-400 uppercase tracking-widest">Capabilities</span>
+            <h2 className="text-3xl font-extrabold text-white mt-2">
               Cloud and DevOps engineering for teams that need to ship.
-            </p>
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {services.map((svc) => (
               <div
                 key={svc.slug}
@@ -189,12 +203,29 @@ export default function Home() {
                     href={`/services/${svc.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
                   >
-                    <span>View Capability Details</span>
+                    <span>See what&apos;s included</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/10 rounded-lg transition-colors"
+            >
+              <span>Browse all services</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 rounded-lg transition-all"
+            >
+              <span>Not sure what you need? Talk to us</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>
@@ -203,8 +234,8 @@ export default function Home() {
       <section className="py-20 bg-slate-950 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Why Work With Us</h2>
-            <p className="text-3xl font-extrabold text-white mt-2">Practical engineering, transparent operations.</p>
+            <span className="block text-xs font-bold text-cyan-400 uppercase tracking-widest">Why Work With Us</span>
+            <h2 className="text-3xl font-extrabold text-white mt-2">Practical engineering, transparent operations.</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
@@ -245,8 +276,8 @@ export default function Home() {
       <section className="py-20 bg-slate-900/60 border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
-            <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Engineering Work</h2>
-            <p className="text-3xl font-extrabold text-white mt-2">Featured technical projects & cloud frameworks.</p>
+            <span className="block text-xs font-bold text-cyan-400 uppercase tracking-widest">Engineering Work</span>
+            <h2 className="text-3xl font-extrabold text-white mt-2">Reference builds that show how we engineer.</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -256,7 +287,7 @@ export default function Home() {
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-mono text-cyan-400 font-bold">{proj.category}</span>
                     <span className="text-[10px] uppercase tracking-wider bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2 py-0.5 rounded font-semibold">
-                      {proj.type}
+                      Reference build
                     </span>
                   </div>
                   <h3 className="text-xl font-bold text-white">{proj.title}</h3>
@@ -271,19 +302,15 @@ export default function Home() {
                   </div>
                 </div>
 
-                {proj.github && (
-                  <div className="mt-6 pt-4 border-t border-slate-800">
-                    <a
-                      href={proj.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300"
-                    >
-                      <span>View GitHub Repository</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                )}
+                <div className="mt-6 pt-4 border-t border-slate-800">
+                  <Link
+                    href={`/work/${proj.id}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-cyan-300"
+                  >
+                    <span>Read the problem, approach &amp; stack</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -306,16 +333,63 @@ export default function Home() {
         </div>
       </section>
 
+      {/* HOW WE ENGAGE */}
+      <section className="py-20 bg-slate-950 border-b border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-12">
+            <span className="block text-xs font-bold text-cyan-400 uppercase tracking-widest">How we engage</span>
+            <h2 className="text-3xl font-extrabold text-white mt-2">Pick the model that fits where you are.</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {engagements.map((e) => (
+              <div key={e.slug} className="p-6 bg-slate-900/80 border border-slate-800 rounded-xl flex flex-col">
+                <span className="text-[10px] font-mono uppercase text-cyan-400 font-semibold">{e.tag}</span>
+                <h3 className="mt-2 text-lg font-bold text-white">{e.name}</h3>
+                <p className="mt-2 text-xs text-slate-300 leading-relaxed">{e.summary}</p>
+                <p className="mt-auto pt-4 text-[11px] text-slate-400">{e.duration}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8">
+            <Link href="/pricing" className="inline-flex items-center gap-1.5 text-sm font-bold text-cyan-400 hover:text-cyan-300">
+              <span>See pricing &amp; engagement details</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FOUNDER */}
+      <section className="py-16 bg-slate-900/60 border-b border-slate-800">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start gap-6">
+          <div className="w-16 h-16 shrink-0 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-xl font-extrabold text-white">
+            {company.founder.name.split(" ").map((n) => n[0]).join("")}
+          </div>
+          <div>
+            <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest">Who you&apos;ll work with</h2>
+            <p className="text-xl font-bold text-white mt-1">{company.founder.name}, {company.founder.role}</p>
+            <p className="mt-2 text-sm text-slate-300 leading-relaxed">{company.founder.bio[0]}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
+              <span className="inline-flex items-center gap-1.5 text-cyan-300 font-semibold">
+                <Award className="w-4 h-4" /> {company.founder.credentials[0]}
+              </span>
+              <Link href="/about" className="text-cyan-400 hover:underline font-semibold">About ByteOps</Link>
+              <a href={company.founder.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FREQUENTLY ASKED QUESTIONS */}
       <section className="py-20 bg-slate-900/60 border-b border-slate-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-xs font-bold text-cyan-400 uppercase tracking-widest mb-2">FAQ</h2>
-          <h3 className="text-3xl font-extrabold text-white mb-8">Frequently Asked Questions</h3>
+          <span className="block text-xs font-bold text-cyan-400 uppercase tracking-widest mb-2">FAQ</span>
+          <h2 className="text-3xl font-extrabold text-white mb-8">Frequently Asked Questions</h2>
 
           <div className="space-y-6">
             {faqs.map((faq) => (
               <div key={faq.question} className="border-b border-slate-800 pb-6">
-                <h4 className="text-lg font-bold text-white">{faq.question}</h4>
+                <h3 className="text-lg font-bold text-white">{faq.question}</h3>
                 <p className="mt-2 text-sm text-slate-300 leading-relaxed">{faq.answer}</p>
               </div>
             ))}
